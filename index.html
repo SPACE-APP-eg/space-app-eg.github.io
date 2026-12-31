@@ -50,10 +50,9 @@ const STORE='SPACE APP', EMAIL='ba0057045@gmail.com', OWNER='عبده السيد
 const WHATSAPP='201126754727'; // رقمك بالكود الدولي، مثال: 2010xxxxxxxx
 // لكل برنامج تقدر تضيف: shots:['1.png','2.png'], features:['...'], version:'1.0'
 const APPS=[
-{name:'الحسابات',desc:'تابع دخلك ومصاريفك',info:'أندرويد · 25 ميجا',color:'#4f7dff',url:'',icon:'M4 20V12M10 20V4M16 20V9M2 21H20'},
-{name:'الملاحظات',desc:'سجّل أفكارك بسرعة',info:'أندرويد · 8 ميجا',color:'#ff7a3d',url:'',icon:'M5 2H15L20 7V22H5ZM15 2V7H20M8 11H17M8 15H17M8 19H13'},
-{name:'المخزن',desc:'إدارة البضاعة والجرد',info:'كمبيوتر · 120 ميجا',color:'#c45cff',url:'',icon:'M3 7L12 2L21 7V17L12 22L3 17ZM3 7L12 12L21 7M12 12V22'},
-{name:'المحوّل',desc:'حوّل صيغ ملفاتك',info:'كمبيوتر · 40 ميجا',color:'#21e0c4',url:'',icon:'M3 8H20L15 3M21 16H4L9 21'}
+{name:'لأني مسلم',desc:'تطبيق إسلامي',info:'أندرويد · 3.2 ميجا',color:'#21d07a',url:'https://github.com/SPACE-APP-eg/Apps/releases/download/V1/Because-I-am-a-Muslim.apk',icon:'M15 3A9 9 0 1 0 21 17A7 7 0 0 1 15 3ZM18 6V10M16 8H20'},
+{name:'ستيب برو',desc:'برنامج كاشير أحذية',info:'أندرويد · 53 كيلو',color:'#4f7dff',url:'https://github.com/SPACE-APP-eg/Apps/releases/download/V1/step-pro.apk',icon:'M5 3H19V21L16 19L12 21L8 19L5 21ZM8 8H16M8 12H16M8 16H12'},
+{name:'لاين مانجر',desc:'برنامج إدارة خطوط',info:'أندرويد · 29 كيلو',color:'#c45cff',url:'https://github.com/SPACE-APP-eg/Apps/releases/download/V1/line-manager.apk',icon:'M3 6H21M3 12H21M3 18H21M8 3V9M16 9V15M11 15V21'}
 ];
 // ==========================
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,7 +68,7 @@ const get=a=>{$('dlg').close();fx=performance.now();chime(660);setTimeout(()=>ch
 $('wa').onclick=e=>{if(!WHATSAPP){e.preventDefault();toast('ضيف رقمك في الكود الأول')}else e.currentTarget.href='https://wa.me/'+WHATSAPP};
 function details(a){
  const d=$('dlg');d.style.setProperty('--k',a.color);
- d.innerHTML=`<button class="x">إغلاق</button><h3></h3><p></p><div class="shots">${a.shots?a.shots.map(u=>`<img src="${u}" alt="صورة من البرنامج">`).join(''):'<div>صورة 1<br>من البرنامج</div>'.repeat(1)+'<div>صورة 2<br>من البرنامج</div><div>صورة 3<br>من البرنامج</div>'}</div><h4>المميزات</h4><ul>${(a.features||['[اكتب الميزة الأولى]','[اكتب الميزة التانية]','[اكتب الميزة التالتة]']).map(f=>`<li>${f}</li>`).join('')}</ul><h4>طريقة التثبيت</h4><ol>${a.info.startsWith('أندرويد')?'<li>نزّل ملف APK</li><li>افتحه ووافق على التثبيت من المصدر ده</li><li>اضغط تثبيت</li>':'<li>نزّل الملف</li><li>لو مضغوط فك الضغط</li><li>شغّل ملف التثبيت</li>'}</ol><button class="dl">تحميل</button>`;
+ d.innerHTML=`<button class="x">إغلاق</button><h3></h3><p></p>${a.shots?`<div class="shots">${a.shots.map(u=>`<img src="${u}" alt="صورة من البرنامج">`).join('')}</div>`:''}${a.features?`<h4>المميزات</h4><ul>${a.features.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}<h4>طريقة التثبيت</h4><ol>${a.info.startsWith('أندرويد')?'<li>نزّل ملف APK</li><li>افتحه ووافق على التثبيت من المصدر ده</li><li>اضغط تثبيت</li>':'<li>نزّل الملف</li><li>لو مضغوط فك الضغط</li><li>شغّل ملف التثبيت</li>'}</ol><button class="dl">تحميل</button>`;
  d.querySelector('h3').textContent=a.name;d.querySelector('p').textContent=a.desc+' · '+a.info+' · الإصدار '+(a.version||'1.0');
  d.querySelector('.x').onclick=()=>d.close();d.querySelector('.dl').onclick=()=>get(a);d.showModal();
 }
